@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>수채화 일본 애니메이션 이미지 생성기</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Watercolor Anime Generator</p>
+        <h1>수채화 감성의 일본 애니메이션 장면을 만들어보세요.</h1>
+        <p class="hero-copy">
+          부드러운 색감, 따뜻한 자연광, 손으로 그린 듯한 배경과 영화 같은 구도를
+          한 번의 프롬프트로 구성합니다.
+        </p>
+      </section>
+
+      <section class="generator-card" aria-labelledby="generator-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Prompt Studio</p>
+            <h2 id="generator-title">이미지 프롬프트</h2>
+          </div>
+          <button id="themeToggle" class="ghost-button" type="button" aria-label="다크 모드 전환">
+            🌙 다크 모드
+          </button>
+        </div>
+
+        <label for="promptInput">원하는 장면을 입력하세요</label>
+        <textarea
+          id="promptInput"
+          rows="5"
+          placeholder="예: 비 오는 골목에서 따뜻한 등불 아래 책을 읽는 소녀"
+        ></textarea>
+
+        <div class="preset-wrap" aria-label="스타일 프리셋">
+          <button class="preset active" type="button" data-preset="cozy bookstore">아늑한 서점</button>
+          <button class="preset" type="button" data-preset="quiet café">조용한 카페</button>
+          <button class="preset" type="button" data-preset="rainy street">비 오는 거리</button>
+          <button class="preset" type="button" data-preset="forest path">숲길</button>
+          <button class="preset" type="button" data-preset="girl reading a book">책 읽는 소녀</button>
+          <button class="preset" type="button" data-preset="small village">작은 마을</button>
+        </div>
+
+        <div class="action-row">
+          <button id="generateBtn" class="primary-button" type="button">이미지 생성</button>
+          <button id="copyBtn" class="secondary-button" type="button">프롬프트 복사</button>
+        </div>
+        <p id="statusText" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="gallery-section" aria-labelledby="gallery-title">
+        <div class="gallery-heading">
+          <div>
+            <p class="eyebrow">Gallery</p>
+            <h2 id="gallery-title">이미지 갤러리</h2>
+          </div>
+          <p>생성된 이미지는 브라우저 안에서 보관됩니다.</p>
+        </div>
+        <div id="gallery" class="gallery" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
